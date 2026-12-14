@@ -16,13 +16,15 @@ const CONFIG = {
     end: 278,    // fin du fondu, avant le silence du clip
   },
 
-  // Formulaire de réponse (RSVP). Il reste MASQUÉ tant qu'aucun des trois
-  // champs ci-dessous n'est rempli. Un seul suffit ; ordre de priorité :
+  // Confirmation de présence : où arrivent les réponses des invités.
+  // Remplir UN des champs ci-dessous (ordre de priorité) :
   rsvp: {
-    formspree: "", // ex. "https://formspree.io/f/abcdwxyz" (réponses reçues par e-mail, gratuit)
-    whatsapp: "",  // ex. "32470123456" (numéro international, sans + ni espaces)
-    email: "",     // ex. "esther.steve@exemple.be" (ouvre l'application mail de l'invité)
-    deadline: "",  // ex. "Merci de répondre avant le 1er juin 2027"
+    googleSheet: "", // RECOMMANDÉ : URL de l'Apps Script (outils/rsvp-google-sheet.gs, voir README)
+                     // → toutes les réponses dans un tableau Google Sheets + un e-mail à chaque réponse
+    formspree: "",   // ex. "https://formspree.io/f/abcdwxyz" (réponses par e-mail, 50 par mois gratuites)
+    whatsapp: "",    // ex. "32470123456" (ouvre WhatsApp chez l'invité, qui doit envoyer le message)
+    email: "",       // ex. "esther.steve@exemple.be" (ouvre l'application mail de l'invité)
+    deadline: "",    // ex. "Merci de répondre avant le 1er juin 2027"
   },
 };
 
@@ -427,76 +429,171 @@ const CONFIG = {
   });
 
   /* =======================================================
-     RSVP
+     CONFIRMATION DE PRÉSENCE (RSVP)
      ======================================================= */
   const r = CONFIG.rsvp;
-  if (!(r.formspree || r.whatsapp || r.email)) {
-    $$("[data-rsvp-link]").forEach((a) => a.remove());
-  } else {
-    $("#rsvp").hidden = false;
-    if (r.deadline) $("#rsvpDeadline").textContent = r.deadline;
+  const form = $("#rsvpForm");
+  const statusEl = $("#rsvpStatus");
+  const more = $("#rsvpMore");
+  const done = $("#rsvpDone");
+  const guestsIn = $("#rsvpGuests");
+  const submitBtn = $("button[type=submit]", form);
+  const submitLabel = $(".submit__label", form);
+  const STORE = "mariage-esther-steve-rsvp";
 
-    const form = $("#rsvpForm");
-    const status = $("#rsvpStatus");
-    const guests = $("#guestsField");
-    const submit = $("button[type=submit]", form);
-    const say = (msg, kind) => {
-      status.textContent = msg;
-      status.className = "form__status" + (kind ? " is-" + kind : "");
+  const say = (msg, kind) => {
+    statusEl.textContent = msg;
+    statusEl.className = "form__status" + (kind ? " is-" + kind : "");
+  };
+  const clampGuests = () => {
+    const v = parseInt(guestsIn.value, 10) || 1;
+    guestsIn.value = Math.min(Math.max(v, +guestsIn.min), +guestsIn.max);
+    return guestsIn.value;
+  };
+
+  if (r.deadline) {
+    $("#rsvpDeadline").textContent = r.deadline;
+    $("#rsvpDeadline").hidden = false;
+  }
+
+  form.addEventListener("change", (e) => {
+    if (e.target.name === "presence") more.hidden = e.target.value !== "Oui";
+    if (statusEl.classList.contains("is-error")) say("");
+  });
+  $$("[data-step]", form).forEach((b) =>
+    b.addEventListener("click", () => {
+      guestsIn.value = (parseInt(guestsIn.value, 10) || 1) + Number(b.dataset.step);
+      clampGuests();
+    })
+  );
+  guestsIn.addEventListener("blur", clampGuests);
+
+  // écran « merci »
+  const showDone = ({ prenom, coming, again = false, note = "" }) => {
+    $("#rsvpDoneTitle").textContent = again ? "Merci " + prenom + ", c'est noté !" : "Merci " + prenom + " !";
+    $("#rsvpDoneText").textContent = again
+      ? "Nous avons bien reçu votre réponse. Une erreur ou un changement ? Vous pouvez la modifier."
+      : coming
+        ? "Votre présence est bien notée. Nous avons hâte de vous retrouver le samedi 14 août 2027 !"
+        : "Merci de nous avoir prévenus. Vous serez dans nos cœurs ce jour-là.";
+    $("#rsvpNote").textContent = note;
+    $("#rsvpNote").hidden = !note;
+    $("#rsvpCal").hidden = !coming;
+    form.hidden = true;
+    done.hidden = false;
+  };
+  $("#rsvpEdit").addEventListener("click", () => {
+    done.hidden = true;
+    form.hidden = false;
+    say("");
+    $("#rsvpName").focus();
+  });
+
+  // l'invité a déjà répondu depuis cet appareil
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE));
+    if (saved && saved.prenom) showDone({ ...saved, again: true });
+  } catch {}
+
+  // envoi selon la configuration choisie
+  const send = async (data) => {
+    const text = [
+      "Réponse au mariage d'Esther & Steve (14/08/2027)",
+      "Nom : " + data.nom,
+      "Présence : " + data.presence,
+      data.presence === "Oui" ? "Nombre de personnes : " + data.personnes : "",
+      data.moments ? "Moments : " + data.moments : "",
+      data.contact ? "Contact : " + data.contact : "",
+      data.message ? "Message : " + data.message : "",
+    ].filter(Boolean).join("\n");
+
+    if (r.googleSheet) {
+      // Google Apps Script ne renvoie pas de réponse lisible ici :
+      // seule une coupure réseau fait échouer l'envoi.
+      await fetch(r.googleSheet, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
+      return "sent";
+    }
+    if (r.formspree) {
+      const res = await fetch(r.formspree, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, _subject: "Confirmation mariage : " + data.nom }),
+      });
+      if (!res.ok) throw new Error(res.status);
+      return "sent";
+    }
+    if (r.whatsapp) {
+      window.open("https://wa.me/" + r.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      return "app";
+    }
+    if (r.email) {
+      location.href = "mailto:" + r.email + "?subject=" + encodeURIComponent("Confirmation mariage : " + data.nom) + "&body=" + encodeURIComponent(text);
+      return "app";
+    }
+    console.warn("Confirmation de présence : aucune destination dans CONFIG.rsvp (js/main.js). Réponse non envoyée :", data);
+    return "test";
+  };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const nom = (fd.get("nom") || "").trim();
+    if (!nom) {
+      say("Merci d'indiquer votre prénom et votre nom.", "error");
+      $("#rsvpName").focus();
+      return;
+    }
+    const presence = fd.get("presence");
+    if (!presence) {
+      say("Merci de nous dire si vous serez présent(e).", "error");
+      $("[name=presence]", form).focus();
+      return;
+    }
+    const coming = presence === "Oui";
+    const moments = fd.getAll("moments");
+    if (coming && !moments.length) {
+      say("Cochez au moins un moment de la journée.", "error");
+      $("[name=moments]", form).focus();
+      return;
+    }
+
+    const data = {
+      nom,
+      presence,
+      personnes: coming ? clampGuests() : "0",
+      moments: coming ? moments.join(", ") : "",
+      contact: (fd.get("contact") || "").trim(),
+      message: (fd.get("message") || "").trim(),
     };
 
-    form.addEventListener("change", (e) => {
-      if (e.target.name === "presence") guests.style.display = e.target.value.startsWith("Oui") ? "" : "none";
-    });
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const data = Object.fromEntries(new FormData(form));
-      const name = (data.nom || "").trim();
-      if (!name) {
-        say("Merci d'indiquer votre nom.", "error");
-        $("#rsvpName").focus();
-        return;
+    form.classList.add("is-sending");
+    submitBtn.disabled = true;
+    submitLabel.textContent = "Envoi en cours…";
+    say("");
+    try {
+      const how = await send(data);
+      const prenom = nom.split(/\s+/)[0];
+      if (how !== "test") {
+        try { localStorage.setItem(STORE, JSON.stringify({ prenom, coming })); } catch {}
       }
-      if (!data.presence) return say("Merci de nous dire si vous serez présent(e).", "error");
-      const coming = data.presence.startsWith("Oui");
-      if (!coming) delete data.personnes;
-
-      const text = [
-        "Réponse au mariage d'Esther & Steve (14/08/2027)",
-        "Nom : " + name,
-        "Présence : " + data.presence,
-        data.personnes ? "Nombre de personnes : " + data.personnes : "",
-        data.message ? "Message : " + data.message.trim() : "",
-      ].filter(Boolean).join("\n");
-
-      if (r.formspree) {
-        submit.disabled = true;
-        say("Envoi en cours…");
-        try {
-          const res = await fetch(r.formspree, {
-            method: "POST",
-            headers: { Accept: "application/json", "Content-Type": "application/json" },
-            body: JSON.stringify({ ...data, _subject: "RSVP mariage : " + name }),
-          });
-          if (!res.ok) throw new Error(res.status);
-          form.reset();
-          guests.style.display = "";
-          say(coming ? "Merci, à très vite !" : "Merci pour votre réponse !", "success");
-        } catch {
-          say("Oups, l'envoi a échoué. Réessayez dans un instant.", "error");
-        } finally {
-          submit.disabled = false;
-        }
-        return;
-      }
-
-      if (r.whatsapp) {
-        window.open("https://wa.me/" + r.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-      } else {
-        location.href = "mailto:" + r.email + "?subject=" + encodeURIComponent("RSVP mariage : " + name) + "&body=" + encodeURIComponent(text);
-      }
-      say("Il ne reste plus qu'à envoyer le message. Merci !", "success");
-    });
-  }
+      showDone({
+        prenom,
+        coming,
+        note:
+          how === "test" ? "Mode test : la réponse n'a été envoyée nulle part. Reliez le formulaire dans js/main.js (voir le README)."
+          : how === "app" ? "Dernière étape : envoyez le message qui vient de s'ouvrir."
+          : "",
+      });
+      form.reset();
+      more.hidden = true;
+      done.focus({ preventScroll: true });
+      done.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+    } catch {
+      say("Oups, l'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.", "error");
+    } finally {
+      form.classList.remove("is-sending");
+      submitBtn.disabled = false;
+      submitLabel.textContent = "Envoyer ma réponse";
+    }
+  });
 }

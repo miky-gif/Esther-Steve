@@ -15,7 +15,10 @@
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" />
+  <!-- Polices : titres (Gambetta), texte (Satoshi), bande défilante (Clash Display). Un lien par police : l'API les mélange sinon. -->
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600&display=swap" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" />
   <link rel="preload" as="image" href="assets/img/eglise-bouquet.jpg" />
   <link rel="stylesheet" href="css/style.css" />
   <script>document.documentElement.classList.add("js");</script>
@@ -39,9 +42,9 @@
       <a href="#programme">Programme</a>
       <a href="#galerie">Galerie</a>
       <a href="#cadeau">Cadeau</a>
-      <a href="#rsvp" data-rsvp-link>Répondre</a>
+      <a href="#rsvp" data-rsvp-link>Confirmer</a>
     </nav>
-    <button class="btn btn--gold btn--sm nav__cta" type="button" data-add-calendar>Ajouter à l'agenda <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
+    <button class="btn btn--primary btn--sm nav__cta" type="button" data-add-calendar>Ajouter à l'agenda <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
     <button class="nav__burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span>
     </button>
@@ -54,7 +57,7 @@
       <a href="#programme">Programme</a>
       <a href="#galerie">Galerie</a>
       <a href="#cadeau">Cadeau</a>
-      <a href="#rsvp" data-rsvp-link>Répondre</a>
+      <a href="#rsvp" data-rsvp-link>Confirmer ma présence</a>
     </nav>
     <p class="menu__foot">Samedi 14 août 2027</p>
   </div>
@@ -75,7 +78,7 @@
           </h1>
           <p class="hero__lead rise">«&nbsp;L&rsquo;amour ne périt jamais.&nbsp;» Nous avons la joie de vous inviter à célébrer notre union.</p>
           <div class="buttons rise">
-            <a class="btn btn--gold" href="#histoire">Notre histoire <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
+            <a class="btn btn--primary" href="#histoire">Notre histoire <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
             <a class="btn btn--ghost-light" href="#programme">Le programme</a>
           </div>
         </div>
@@ -89,7 +92,7 @@
             <p><strong>3 lieux</strong><span>1 journée inoubliable</span></p>
           </div>
           <p class="hero__card-text">Thuillies, Ham-sur-Heure et Jumet&nbsp;: une journée, trois moments à partager avec vous.</p>
-          <a class="btn btn--gold btn--sm" href="#programme">Voir le programme <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
+          <a class="btn btn--primary btn--sm" href="#rsvp">Confirmer ma présence <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
         </aside>
       </div>
 
@@ -140,7 +143,7 @@
             <h2 class="title reveal">L&rsquo;amour ne<br /><em>périt jamais</em></h2>
           </div>
           <div class="story__side reveal">
-            <p>Comment un simple regard au bord d'un terrain de football est devenu une histoire écrite pour la vie. <span class="story__ref">1 Corinthiens 13, 8</span></p>
+            <p>Comment un simple regard échangé au football est devenu une histoire écrite pour la vie.</p>
             <div class="arrows">
               <button class="arrow" type="button" data-cards-prev aria-label="Chapitre précédent"><svg><use href="#i-left" /></svg></button>
               <button class="arrow" type="button" data-cards-next aria-label="Chapitre suivant"><svg><use href="#i-right" /></svg></button>
@@ -154,7 +157,7 @@
           <p class="card__tag">Chapitre I</p>
           <h3 class="card__title">Un regard</h3>
           <div class="card__img"><img src="assets/img/football.jpg" alt="Steve en maillot de football et Esther, tout sourire" loading="lazy" style="--pos:50% 18%" /></div>
-          <p class="card__text">Tout a commencé au terrain de football, où, sans même le savoir, je passais mon temps à regarder Steve. Nos chemins se croisaient sans que nous imaginions encore ce que Dieu nous réservait.</p>
+          <p class="card__text">Tout a commencé au football, où, sans même le savoir, je passais mon temps à regarder Steve. Nos chemins se croisaient sans que nous imaginions encore ce que Dieu nous réservait.</p>
           <span class="card__num">01</span>
         </article>
         <article class="card card--photo">
@@ -169,11 +172,11 @@
         <article class="card">
           <p class="card__tag">Chapitre III</p>
           <h3 class="card__title">Notre «&nbsp;oui&nbsp;»</h3>
-          <div class="card__img"><img src="assets/img/esther-steve-monogramme.jpg" alt="Esther et Steve, souriants, avec leur monogramme" loading="lazy" style="--pos:50% 6%" /></div>
+          <div class="card__img card__img--tall"><img src="assets/img/esther-steve-monogramme.jpg" alt="Esther et Steve, souriants, avec leur monogramme" loading="lazy" style="--pos:50% 26%" /></div>
           <p class="card__text">Ce qui n'était au départ que de simples regards est devenu une magnifique histoire d'amour. Aujourd'hui, nous avons choisi de nous dire «&nbsp;oui&nbsp;» et de confier notre avenir à Dieu, convaincus que les plus belles histoires sont celles qu'Il écrit pour nous.</p>
           <span class="card__num">03</span>
         </article>
-        <article class="card card--gold">
+        <article class="card card--accent">
           <p class="card__tag">Et pour toujours</p>
           <p class="card__quote">«&nbsp;Et si tout avait commencé par un simple regard, c'était pour nous conduire à une vie entière d'amour.&nbsp;»</p>
           <p class="card__sign">Esther &amp; Steve</p>
@@ -197,11 +200,11 @@
         <div class="split split--end">
           <div>
             <p class="tag reveal">Le programme</p>
-            <h2 class="title reveal">Le déroulé de<br /><em>notre journée</em></h2>
+            <h2 class="title reveal">Le déroulement<br /><em>de notre journée</em></h2>
           </div>
           <div class="program__side reveal">
             <p>Samedi 14 août 2027. Trois moments, trois lieux&nbsp;: cliquez sur la flèche pour ouvrir l'itinéraire.</p>
-            <button class="btn btn--gold" type="button" data-add-calendar>Ajouter à l'agenda <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
+            <button class="btn btn--primary" type="button" data-add-calendar>Ajouter à l'agenda <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
           </div>
         </div>
 
@@ -270,7 +273,7 @@
                 <span class="bank__logo">E<i>&amp;</i>S</span>
               </div>
               <p class="bank__label">IBAN</p>
-              <p class="bank__iban" id="ibanValue">BE56 0344 5188 6888</p>
+              <p class="bank__iban" id="ibanValue">BE18 0020 3170 0665</p>
               <div class="bank__bottom">
                 <span>Esther &amp; Steve</span>
                 <span>14 / 08 / 27</span>
@@ -283,35 +286,90 @@
       </div>
     </section>
 
-    <!-- ================= RSVP (affiché seulement si configuré dans js/main.js) ================= -->
-    <section class="section rsvp" id="rsvp" hidden>
-      <div class="wrap split">
-        <div>
-          <p class="tag">Réponse</p>
-          <h2 class="title">Serez-vous <em>des nôtres&nbsp;?</em></h2>
-          <p class="rsvp__deadline" id="rsvpDeadline"></p>
-        </div>
-        <form class="form" id="rsvpForm" novalidate>
-          <label for="rsvpName">Nom et prénom</label>
-          <input id="rsvpName" name="nom" type="text" autocomplete="name" required />
-
-          <fieldset class="choices">
-            <legend>Serez-vous présent(e)&nbsp;?</legend>
-            <label class="choice"><input type="radio" name="presence" value="Oui, avec joie !" /><span>Oui, avec joie</span></label>
-            <label class="choice"><input type="radio" name="presence" value="Malheureusement non" /><span>Malheureusement non</span></label>
-          </fieldset>
-
-          <div id="guestsField">
-            <label for="rsvpGuests">Nombre de personnes (vous compris)</label>
-            <input id="rsvpGuests" name="personnes" type="number" min="1" max="20" value="1" inputmode="numeric" />
+    <!-- ================= CONFIRMATION DE PRÉSENCE ================= -->
+    <!-- Où arrivent les réponses : voir CONFIG.rsvp dans js/main.js et le README -->
+    <section class="section rsvp" id="rsvp">
+      <div class="wrap">
+        <div class="rsvp__box reveal">
+          <div class="rsvp__info panel--dark">
+            <p class="tag tag--light"><span class="tag__dot"></span>Confirmation</p>
+            <h2 class="title">Serez-vous <em>des nôtres&nbsp;?</em></h2>
+            <p>Merci de nous confirmer votre présence&nbsp;: cela nous aide à tout préparer pour vous accueillir comme il se doit.</p>
+            <p class="rsvp__deadline" id="rsvpDeadline" hidden></p>
+            <ul class="rsvp__steps">
+              <li><b>1</b>Votre prénom et votre nom</li>
+              <li><b>2</b>Votre réponse, en un clic</li>
+              <li><b>3</b>Un petit mot, si vous le souhaitez</li>
+            </ul>
+            <div class="rsvp__photo"><img src="assets/img/eglise-bouquet.jpg" alt="" loading="lazy" /></div>
           </div>
 
-          <label for="rsvpMessage">Un mot pour les mariés (facultatif)</label>
-          <textarea id="rsvpMessage" name="message" rows="4"></textarea>
+          <div class="rsvp__main">
+            <form class="rsvp__form" id="rsvpForm" novalidate>
+              <div class="field">
+                <label for="rsvpName">Prénom et nom</label>
+                <input id="rsvpName" name="nom" type="text" autocomplete="name" placeholder="Ex. Marie Dupont" maxlength="80" required />
+              </div>
 
-          <button class="btn btn--gold" type="submit">Envoyer ma réponse <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
-          <p class="form__status" id="rsvpStatus" role="status"></p>
-        </form>
+              <fieldset class="field">
+                <legend>Serez-vous présent(e)&nbsp;?</legend>
+                <div class="answer">
+                  <label class="answer__opt">
+                    <input type="radio" name="presence" value="Oui" />
+                    <span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path class="is-fill" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" /></svg></i><b>Oui, avec joie&nbsp;!</b><small>Je serai là</small></span>
+                  </label>
+                  <label class="answer__opt">
+                    <input type="radio" name="presence" value="Non" />
+                    <span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg></i><b>Je ne pourrai pas</b><small>Mais je serai de cœur avec vous</small></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="rsvp__more" id="rsvpMore" hidden>
+                <div class="field">
+                  <label for="rsvpGuests">Nombre de personnes <small>(vous compris)</small></label>
+                  <div class="stepper">
+                    <button type="button" data-step="-1" aria-label="Une personne de moins">−</button>
+                    <input id="rsvpGuests" name="personnes" type="number" min="1" max="15" value="1" inputmode="numeric" />
+                    <button type="button" data-step="1" aria-label="Une personne de plus">+</button>
+                  </div>
+                </div>
+                <fieldset class="field">
+                  <legend>Vous serez présent(e) à&nbsp;:</legend>
+                  <div class="moments">
+                    <label class="moment"><input type="checkbox" name="moments" value="Cérémonie civile" checked /><span><b>12h00</b>Cérémonie civile</span></label>
+                    <label class="moment"><input type="checkbox" name="moments" value="Église" checked /><span><b>13h30</b>Église</span></label>
+                    <label class="moment"><input type="checkbox" name="moments" value="Réception" checked /><span><b>18h00</b>Réception</span></label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="field">
+                <label for="rsvpContact">Téléphone ou e-mail <small>(facultatif)</small></label>
+                <input id="rsvpContact" name="contact" type="text" autocomplete="tel" placeholder="Pour vous recontacter si besoin" maxlength="100" />
+              </div>
+
+              <div class="field">
+                <label for="rsvpMessage">Un mot pour les mariés <small>(facultatif)</small></label>
+                <textarea id="rsvpMessage" name="message" rows="4" maxlength="1500" placeholder="Vos vœux, une allergie alimentaire…"></textarea>
+              </div>
+
+              <button class="btn btn--primary" type="submit"><span class="submit__label">Envoyer ma réponse</span> <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
+              <p class="form__status" id="rsvpStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="rsvp__done" id="rsvpDone" tabindex="-1" hidden>
+              <span class="rsvp__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+              <h3 id="rsvpDoneTitle">Merci&nbsp;!</h3>
+              <p id="rsvpDoneText"></p>
+              <p class="rsvp__note" id="rsvpNote" hidden></p>
+              <div class="buttons">
+                <button class="btn btn--primary" type="button" id="rsvpCal" data-add-calendar>Ajouter à l'agenda <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
+                <button class="btn btn--line" type="button" id="rsvpEdit">Modifier ma réponse</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -322,8 +380,8 @@
           <p class="tag tag--light reveal">Rendez-vous</p>
           <h2 class="title reveal">Le 14 août 2027,<br /><em>on compte sur vous&nbsp;!</em></h2>
           <div class="buttons reveal">
-            <a class="btn btn--gold" href="#rsvp" data-rsvp-link>Confirmer ma présence <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
-            <button class="btn btn--gold" type="button" data-add-calendar data-cta-cal>Ajouter à l'agenda <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
+            <a class="btn btn--primary" href="#rsvp" data-rsvp-link>Confirmer ma présence <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
+            <button class="btn btn--primary" type="button" data-add-calendar data-cta-cal>Ajouter à l'agenda <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
             <a class="btn btn--ghost-light" id="googleCal" target="_blank" rel="noopener">Google Agenda</a>
           </div>
         </div>
@@ -356,6 +414,7 @@
         <a href="#programme">Programme</a>
         <a href="#galerie">Galerie</a>
         <a href="#cadeau">Cadeau</a>
+        <a href="#rsvp">Confirmer ma présence</a>
       </div>
       <div class="footer__col">
         <h3>Notre chanson</h3>
