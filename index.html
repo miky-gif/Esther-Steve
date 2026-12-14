@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Esther & Steve · 14 août 2027</title>
+  <meta name="description" content="Esther & Steve se marient le samedi 14 août 2027 en Belgique. Notre histoire, le programme de la journée et les informations pratiques." />
+  <meta name="theme-color" content="#2b0b17" />
+
+  <!-- Partage (WhatsApp, Facebook…) : une fois en ligne, mettre l'URL complète de l'image -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Esther & Steve · 14 août 2027" />
+  <meta property="og:description" content="« L'amour ne périt jamais. » Nous avons la joie de vous inviter à notre mariage." />
+  <meta property="og:image" content="assets/img/eglise-bouquet.jpg" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" />
+  <link rel="preload" as="image" href="assets/img/eglise-bouquet.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- Icônes réutilisées -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
+  </svg>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav" id="nav">
+    <a href="#accueil" class="nav__logo" aria-label="Esther et Steve, retour en haut"><span class="nav__mark">E<i>&amp;</i>S</span><span class="nav__name">Esther &amp; Steve</span></a>
+    <nav class="nav__links" aria-label="Navigation">
+      <a href="#bienvenue">Bienvenue</a>
+      <a href="#histoire">Histoire</a>
+      <a href="#programme">Programme</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#cadeau">Cadeau</a>
+      <a href="#rsvp" data-rsvp-link>Répondre</a>
+    </nav>
+    <button class="btn btn--gold btn--sm nav__cta" type="button" data-add-calendar>Ajouter à l'agenda <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
+    <button class="nav__burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="menu" id="mobileMenu" hidden>
+    <nav aria-label="Menu">
+      <a href="#bienvenue">Bienvenue</a>
+      <a href="#histoire">Notre histoire</a>
+      <a href="#programme">Programme</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#cadeau">Cadeau</a>
+      <a href="#rsvp" data-rsvp-link>Répondre</a>
+    </nav>
+    <p class="menu__foot">Samedi 14 août 2027</p>
+  </div>
+
+  <main>
+    <!-- ================= ACCUEIL ================= -->
+    <section class="hero panel panel--dark" id="accueil">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__photo" aria-hidden="true">
+        <img src="assets/img/eglise-bouquet.jpg" alt="" fetchpriority="high" />
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="tag tag--light rise"><span class="tag__dot"></span>Samedi 14 août 2027</p>
+          <h1 class="hero__title rise" aria-label="Esther et Steve se marient">
+            Esther<br />&amp; Steve<br /><em>se marient</em>
+          </h1>
+          <p class="hero__lead rise">«&nbsp;L&rsquo;amour ne périt jamais.&nbsp;» Nous avons la joie de vous inviter à célébrer notre union.</p>
+          <div class="buttons rise">
+            <a class="btn btn--gold" href="#histoire">Notre histoire <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
+            <a class="btn btn--ghost-light" href="#programme">Le programme</a>
+          </div>
+        </div>
+
+        <aside class="hero__card glass rise" aria-label="Les lieux">
+          <div class="hero__card-top">
+            <span class="avatars" aria-hidden="true">
+              <img src="assets/img/football.jpg" alt="" />
+              <img src="assets/img/complicite.jpg" alt="" />
+            </span>
+            <p><strong>3 lieux</strong><span>1 journée inoubliable</span></p>
+          </div>
+          <p class="hero__card-text">Thuillies, Ham-sur-Heure et Jumet&nbsp;: une journée, trois moments à partager avec vous.</p>
+          <a class="btn btn--gold btn--sm" href="#programme">Voir le programme <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
+        </aside>
+      </div>
+
+      <div class="countdown" id="countdown" aria-label="Compte à rebours avant le mariage">
+        <p class="countdown__intro"><span class="countdown__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" /></svg></span><span>Avant le grand <br />«&nbsp;oui&nbsp;»</span></p>
+        <div class="cd cd--main"><span class="cd__num" data-cd="days">0</span><span class="cd__label">Jours</span></div>
+        <div class="cd"><span class="cd__num" data-cd="hours">00</span><span class="cd__label">Heures</span></div>
+        <div class="cd"><span class="cd__num" data-cd="minutes">00</span><span class="cd__label">Minutes</span></div>
+        <div class="cd"><span class="cd__num" data-cd="seconds">00</span><span class="cd__label">Secondes</span></div>
+      </div>
+      <p class="countdown__done" id="countdownDone" hidden>C'est aujourd'hui&nbsp;! ✦</p>
+    </section>
+
+    <!-- ================= BIENVENUE ================= -->
+    <section class="section intro" id="bienvenue">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <p class="tag reveal">Bienvenue</p>
+            <h2 class="title reveal">Nous avons la joie de vous inviter à célébrer <em>notre union.</em></h2>
+          </div>
+          <div class="intro__side reveal">
+            <p class="intro__big">Nous avons hâte de partager ce jour unique avec vous.</p>
+            <p>Retrouvez sur ce site notre histoire, le programme de la journée, les adresses des trois lieux et toutes les informations pratiques.</p>
+            <a class="btn btn--dark" href="#programme">Découvrir le programme <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
+          </div>
+        </div>
+
+        <div class="intro__photos">
+          <figure class="intro__ph intro__ph--a reveal"><img src="assets/img/complicite.jpg" alt="Esther et Steve, complices" loading="lazy" /></figure>
+          <figure class="intro__ph intro__ph--b reveal"><img src="assets/img/eglise-etreinte.jpg" alt="Esther et Steve s'enlacent devant l'autel" loading="lazy" /></figure>
+          <div class="intro__facts reveal">
+            <div class="fact"><b>12h00</b><span>Cérémonie civile</span></div>
+            <div class="fact"><b>13h30</b><span>Cérémonie religieuse</span></div>
+            <div class="fact"><b>18h00</b><span>Réception &amp; soirée</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NOTRE HISTOIRE ================= -->
+    <section class="story panel panel--dark" id="histoire">
+      <div class="story__bg" aria-hidden="true"><img src="assets/img/eglise-etreinte.jpg" alt="" loading="lazy" /></div>
+      <div class="wrap">
+        <div class="split split--end">
+          <div>
+            <p class="tag tag--light reveal">Notre histoire</p>
+            <h2 class="title reveal">L&rsquo;amour ne<br /><em>périt jamais</em></h2>
+          </div>
+          <div class="story__side reveal">
+            <p>Comment un simple regard au bord d'un terrain de football est devenu une histoire écrite pour la vie. <span class="story__ref">1 Corinthiens 13, 8</span></p>
+            <div class="arrows">
+              <button class="arrow" type="button" data-cards-prev aria-label="Chapitre précédent"><svg><use href="#i-left" /></svg></button>
+              <button class="arrow" type="button" data-cards-next aria-label="Chapitre suivant"><svg><use href="#i-right" /></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards" id="storyCards" tabindex="0" aria-label="Chapitres de notre histoire">
+        <article class="card">
+          <p class="card__tag">Chapitre I</p>
+          <h3 class="card__title">Un regard</h3>
+          <div class="card__img"><img src="assets/img/football.jpg" alt="Steve en maillot de football et Esther, tout sourire" loading="lazy" style="--pos:50% 18%" /></div>
+          <p class="card__text">Tout a commencé au terrain de football, où, sans même le savoir, je passais mon temps à regarder Steve. Nos chemins se croisaient sans que nous imaginions encore ce que Dieu nous réservait.</p>
+          <span class="card__num">01</span>
+        </article>
+        <article class="card card--photo">
+          <img class="card__bg" src="assets/img/complicite.jpg" alt="" loading="lazy" />
+          <p class="card__tag">Chapitre II</p>
+          <div class="card__bottom">
+            <h3 class="card__title">La rencontre</h3>
+            <p class="card__text">Puis, au moment choisi par Lui, Dieu a permis que nos chemins se rencontrent réellement. Dès notre première rencontre, une belle complicité s'est installée entre nous. Le lien était là, naturel et évident. Steve, lui, a très vite su que j'étais la femme avec qui il voulait construire son avenir.</p>
+          </div>
+          <span class="card__num">02</span>
+        </article>
+        <article class="card">
+          <p class="card__tag">Chapitre III</p>
+          <h3 class="card__title">Notre «&nbsp;oui&nbsp;»</h3>
+          <div class="card__img"><img src="assets/img/esther-steve-monogramme.jpg" alt="Esther et Steve, souriants, avec leur monogramme" loading="lazy" style="--pos:50% 6%" /></div>
+          <p class="card__text">Ce qui n'était au départ que de simples regards est devenu une magnifique histoire d'amour. Aujourd'hui, nous avons choisi de nous dire «&nbsp;oui&nbsp;» et de confier notre avenir à Dieu, convaincus que les plus belles histoires sont celles qu'Il écrit pour nous.</p>
+          <span class="card__num">03</span>
+        </article>
+        <article class="card card--gold">
+          <p class="card__tag">Et pour toujours</p>
+          <p class="card__quote">«&nbsp;Et si tout avait commencé par un simple regard, c'était pour nous conduire à une vie entière d'amour.&nbsp;»</p>
+          <p class="card__sign">Esther &amp; Steve</p>
+          <span class="card__num">04</span>
+        </article>
+      </div>
+      <div class="drag" aria-hidden="true"><svg><use href="#i-left" /></svg>Glisser<svg><use href="#i-right" /></svg></div>
+    </section>
+
+    <!-- ================= BANDEAU ================= -->
+    <div class="band" aria-hidden="true">
+      <div class="band__track">
+        <span>Amour</span><b>✦</b><span>Foi</span><b>✦</b><span>Famille</span><b>✦</b><span>Esther &amp; Steve</span><b>✦</b><span>14.08.2027</span><b>✦</b>
+        <span>Amour</span><b>✦</b><span>Foi</span><b>✦</b><span>Famille</span><b>✦</b><span>Esther &amp; Steve</span><b>✦</b><span>14.08.2027</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- ================= PROGRAMME ================= -->
+    <section class="section program" id="programme">
+      <div class="wrap">
+        <div class="split split--end">
+          <div>
+            <p class="tag reveal">Le programme</p>
+            <h2 class="title reveal">Le déroulé de<br /><em>notre journée</em></h2>
+          </div>
+          <div class="program__side reveal">
+            <p>Samedi 14 août 2027. Trois moments, trois lieux&nbsp;: cliquez sur la flèche pour ouvrir l'itinéraire.</p>
+            <button class="btn btn--gold" type="button" data-add-calendar>Ajouter à l'agenda <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
+          </div>
+        </div>
+
+        <div class="table" role="list">
+          <div class="table__head" aria-hidden="true">
+            <span>Heure</span><span>Moment</span><span>Lieu</span><span></span>
+          </div>
+          <a class="row reveal" role="listitem" data-maps="Place de Thuillies 1, 6536 Thuillies, Belgique" target="_blank" rel="noopener">
+            <span class="row__time">12h00</span>
+            <span class="row__what"><b>Cérémonie civile</b><em class="pill">Mairie</em></span>
+            <span class="row__where"><b>Maison du Village de Thuillies</b>Place de Thuillies, 1 — 6536 Thuillies (Thuin)</span>
+            <span class="row__go" aria-label="Itinéraire"><svg><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="row reveal" role="listitem" data-maps="Église Saint-Martin, Grand-Place, 6120 Ham-sur-Heure, Belgique" target="_blank" rel="noopener">
+            <span class="row__time">13h30</span>
+            <span class="row__what"><b>Cérémonie religieuse</b><em class="pill">Église</em></span>
+            <span class="row__where"><b>Église paroissiale Saint&#8209;Martin</b>Grand-Place — 6120 Ham-sur-Heure-Nalinnes</span>
+            <span class="row__go" aria-label="Itinéraire"><svg><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="row reveal" role="listitem" data-maps="Chaussée de Bruxelles 342, 6040 Jumet, Belgique" target="_blank" rel="noopener">
+            <span class="row__time">18h00</span>
+            <span class="row__what"><b>Réception &amp; soirée</b><em class="pill">Fête</em></span>
+            <span class="row__where"><b>Salle Luxury Event</b>Chaussée de Bruxelles, 342 — 6040 Jumet</span>
+            <span class="row__go" aria-label="Itinéraire"><svg><use href="#i-arrow" /></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERIE ================= -->
+    <section class="gallery panel panel--dark" id="galerie">
+      <div class="wrap">
+        <div class="split split--end">
+          <div>
+            <p class="tag tag--light reveal">Galerie</p>
+            <h2 class="title reveal">Nos plus beaux<br /><em>souvenirs</em></h2>
+          </div>
+          <p class="gallery__side reveal">Quelques instants de nous deux. Cliquez sur une photo pour l'agrandir.</p>
+        </div>
+
+        <div class="bento">
+          <button class="shot shot--1 reveal" type="button" aria-label="Agrandir la photo 1"><img src="assets/img/eglise-bouquet.jpg" alt="Esther et Steve s'embrassent à l'église, un bouquet de fleurs à la main" loading="lazy" style="--pos:50% 30%" /><span class="shot__ic"><svg><use href="#i-arrow" /></svg></span></button>
+          <button class="shot shot--2 reveal" type="button" aria-label="Agrandir la photo 2"><img src="assets/img/complicite.jpg" alt="Esther et Steve, complices, dans un ascenseur" loading="lazy" style="--pos:50% 25%" /><span class="shot__ic"><svg><use href="#i-arrow" /></svg></span></button>
+          <button class="shot shot--3 reveal" type="button" aria-label="Agrandir la photo 3"><img src="assets/img/esther-steve-monogramme.jpg" alt="Esther et Steve, souriants, avec leur monogramme" loading="lazy" style="--pos:50% 8%" /><span class="shot__ic"><svg><use href="#i-arrow" /></svg></span></button>
+          <button class="shot shot--4 reveal" type="button" aria-label="Agrandir la photo 4"><img src="assets/img/eglise-etreinte.jpg" alt="Esther et Steve s'enlacent devant l'autel" loading="lazy" style="--pos:50% 22%" /><span class="shot__ic"><svg><use href="#i-arrow" /></svg></span></button>
+          <button class="shot shot--5 reveal" type="button" aria-label="Agrandir la photo 5"><img src="assets/img/football.jpg" alt="Steve en maillot de football et Esther, tout sourire" loading="lazy" style="--pos:50% 20%" /><span class="shot__ic"><svg><use href="#i-arrow" /></svg></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CADEAU ================= -->
+    <section class="section gift" id="cadeau">
+      <div class="wrap">
+        <div class="gift__box">
+          <div class="gift__text">
+            <p class="tag reveal">Cadeau</p>
+            <h2 class="title reveal">Votre présence, notre plus <em>beau cadeau</em></h2>
+            <p class="reveal">Si vous souhaitez nous témoigner une attention, nous préférons une petite contribution financière plutôt qu'un cadeau matériel. Libre à chacun d'y participer, quel qu'en soit le montant.</p>
+            <p class="reveal">Vous pouvez, si vous le souhaitez, effectuer un versement sur le compte suivant&nbsp;:</p>
+          </div>
+
+          <div class="gift__side reveal">
+            <div class="bank">
+              <div class="bank__top">
+                <span class="bank__chip" aria-hidden="true"></span>
+                <span class="bank__logo">E<i>&amp;</i>S</span>
+              </div>
+              <p class="bank__label">IBAN</p>
+              <p class="bank__iban" id="ibanValue">BE56 0344 5188 6888</p>
+              <div class="bank__bottom">
+                <span>Esther &amp; Steve</span>
+                <span>14 / 08 / 27</span>
+              </div>
+            </div>
+            <button class="btn btn--dark" type="button" id="copyIban"><span class="copy__label">Copier le numéro</span> <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
+            <p class="gift__thanks">Merci du fond du cœur pour votre générosité.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RSVP (affiché seulement si configuré dans js/main.js) ================= -->
+    <section class="section rsvp" id="rsvp" hidden>
+      <div class="wrap split">
+        <div>
+          <p class="tag">Réponse</p>
+          <h2 class="title">Serez-vous <em>des nôtres&nbsp;?</em></h2>
+          <p class="rsvp__deadline" id="rsvpDeadline"></p>
+        </div>
+        <form class="form" id="rsvpForm" novalidate>
+          <label for="rsvpName">Nom et prénom</label>
+          <input id="rsvpName" name="nom" type="text" autocomplete="name" required />
+
+          <fieldset class="choices">
+            <legend>Serez-vous présent(e)&nbsp;?</legend>
+            <label class="choice"><input type="radio" name="presence" value="Oui, avec joie !" /><span>Oui, avec joie</span></label>
+            <label class="choice"><input type="radio" name="presence" value="Malheureusement non" /><span>Malheureusement non</span></label>
+          </fieldset>
+
+          <div id="guestsField">
+            <label for="rsvpGuests">Nombre de personnes (vous compris)</label>
+            <input id="rsvpGuests" name="personnes" type="number" min="1" max="20" value="1" inputmode="numeric" />
+          </div>
+
+          <label for="rsvpMessage">Un mot pour les mariés (facultatif)</label>
+          <textarea id="rsvpMessage" name="message" rows="4"></textarea>
+
+          <button class="btn btn--gold" type="submit">Envoyer ma réponse <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
+          <p class="form__status" id="rsvpStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= APPEL FINAL ================= -->
+    <section class="cta panel panel--dark">
+      <div class="cta__inner">
+        <div class="cta__text">
+          <p class="tag tag--light reveal">Rendez-vous</p>
+          <h2 class="title reveal">Le 14 août 2027,<br /><em>on compte sur vous&nbsp;!</em></h2>
+          <div class="buttons reveal">
+            <a class="btn btn--gold" href="#rsvp" data-rsvp-link>Confirmer ma présence <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
+            <button class="btn btn--gold" type="button" data-add-calendar data-cta-cal>Ajouter à l'agenda <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
+            <a class="btn btn--ghost-light" id="googleCal" target="_blank" rel="noopener">Google Agenda</a>
+          </div>
+        </div>
+        <div class="cta__photo reveal"><img src="assets/img/esther-steve-monogramme.jpg" alt="Esther et Steve" loading="lazy" /></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <p class="footer__logo">Esther <i>&amp;</i> Steve</p>
+        <p>L&rsquo;amour ne périt jamais.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Le jour J</h3>
+        <p>Samedi 14 août 2027</p>
+        <p>À partir de 12h00</p>
+      </div>
+      <div class="footer__col">
+        <h3>Les lieux</h3>
+        <p>Thuillies (Thuin)</p>
+        <p>Ham-sur-Heure-Nalinnes</p>
+        <p>Jumet</p>
+      </div>
+      <div class="footer__col">
+        <h3>Navigation</h3>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#programme">Programme</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#cadeau">Cadeau</a>
+      </div>
+      <div class="footer__col">
+        <h3>Notre chanson</h3>
+        <p>Perfect</p>
+        <p>Ed Sheeran</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2027 Esther &amp; Steve · Fait avec amour</p>
+      <a href="#accueil">Retour en haut ↑</a>
+    </div>
+  </footer>
+
+  <!-- ================= MUSIQUE ================= -->
+  <!-- Musique : assets/audio/perfect.mp3 (début et fin de la boucle réglés dans js/main.js, CONFIG.music) -->
+  <audio id="bgMusic" src="assets/audio/perfect.mp3#t=21.2" preload="auto"></audio>
+  <button class="music is-waiting" id="musicToggle" type="button" aria-pressed="false" aria-label="Écouter notre chanson : Perfect, Ed Sheeran">
+    <span class="music__icon" aria-hidden="true">
+      <svg class="music__play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+      <span class="music__bars"><i></i><i></i><i></i><i></i></span>
+    </span>
+    <span class="music__text" aria-hidden="true"><b>Écouter notre chanson</b><small>Perfect · Ed Sheeran</small></span>
+  </button>
+
+  <!-- ================= VISIONNEUSE ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie" hidden>
+    <button class="lb__close" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    <button class="lb__nav lb__prev" type="button" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+    <img class="lb__img" alt="" />
+    <button class="lb__nav lb__next" type="button" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+    <p class="lb__count" aria-live="polite"></p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

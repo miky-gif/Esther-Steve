@@ -1,0 +1,8 @@
+Déposez ici le fichier audio de la musique de fond, nommé exactement :
+
+    perfect.mp3
+
+(Ed Sheeran, "Perfect"). Tant que le fichier est absent, le bouton musique
+reste simplement masqué : le site fonctionne normalement.
+
+Conseil : un MP3 de 128 à 192 kbit/s (environ 4 à 6 Mo) suffit largement.
