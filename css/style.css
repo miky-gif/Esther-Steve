@@ -1,21 +1,21 @@
 /* =========================================================
    Esther & Steve · 14.08.2027
-   Style moderne : bordeaux, rose poudré et ivoire rosé
+   Style moderne aux couleurs des mariés : bleu, or et blanc
    ========================================================= */
 
 :root {
-  --bg: #fbf2f0;
+  --bg: #f8f9fc;
   --paper: #ffffff;
-  --dark: #2b0b17;
-  --dark-2: #3e1222;
-  --ink: #2a0d18;
-  --text: #6b5057;
-  --muted: #a08a90;
-  --gold: #eaa4b0;
-  --gold-hover: #f3bac3;
-  --gold-deep: #b23b5b;
-  --gold-soft: #f8dde2;
-  --line: rgba(42, 13, 24, 0.1);
+  --dark: #0b1a3d;
+  --dark-2: #142a5c;
+  --ink: #0a1633;
+  --text: #4d566b;
+  --muted: #8790a3;
+  --gold: #d4af5a;
+  --gold-hover: #e2c072;
+  --gold-deep: #9a7424;
+  --gold-soft: #f3e6c4;
+  --line: rgba(10, 22, 51, 0.1);
   --line-light: rgba(255, 255, 255, 0.14);
 
   --display: "Clash Display", "Segoe UI", system-ui, sans-serif;
@@ -66,8 +66,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 .panel--dark {
   background:
-    radial-gradient(70% 60% at 70% 0%, rgba(150, 38, 74, 0.55), transparent 70%),
-    radial-gradient(60% 60% at 0% 100%, rgba(234, 164, 176, 0.08), transparent 70%),
+    radial-gradient(70% 60% at 70% 0%, rgba(40, 80, 170, 0.55), transparent 70%),
+    radial-gradient(60% 60% at 0% 100%, rgba(212, 175, 90, 0.08), transparent 70%),
     var(--dark);
   color: rgba(255, 255, 255, 0.72);
 }
@@ -94,7 +94,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   border-color: var(--line-light);
   color: rgba(255, 255, 255, 0.85);
 }
-.tag__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(234, 164, 176, 0.2); }
+.tag__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(212, 175, 90, 0.2); }
 
 /* ---------- titres ---------- */
 .title {
@@ -176,7 +176,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 .nav.is-scrolled {
   top: 10px;
-  background: rgba(43, 11, 23, 0.82);
+  background: rgba(11, 26, 61, 0.82);
   border-color: rgba(255, 255, 255, 0.1);
   box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(16px) saturate(1.3);
@@ -270,7 +270,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   right: 8%;
   top: 4%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(196, 72, 108, 0.42), transparent 65%);
+  background: radial-gradient(circle, rgba(60, 100, 200, 0.42), transparent 65%);
 }
 .hero__photo {
   position: absolute;
@@ -296,7 +296,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(43, 11, 23, 0.55), transparent 50%), rgba(43, 11, 23, 0.12);
+  background: linear-gradient(90deg, rgba(11, 26, 61, 0.55), transparent 50%), rgba(11, 26, 61, 0.12);
 }
 @keyframes heroZoom { from { transform: scale(1.08); opacity: 0; } }
 
@@ -321,7 +321,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .hero__lead { max-width: 460px; font-size: 17px; color: rgba(255, 255, 255, 0.78); margin-bottom: 32px; }
 
 .glass {
-  background: rgba(43, 11, 23, 0.45);
+  background: rgba(11, 26, 61, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(18px) saturate(1.2);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
@@ -345,7 +345,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   margin-bottom: clamp(16px, 3vh, 28px);
   padding: 10px;
   border-radius: 28px;
-  background: rgba(30, 7, 15, 0.5);
+  background: rgba(7, 16, 40, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(18px) saturate(1.2);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
@@ -401,12 +401,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .cd__label { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
 .cd--main { background: var(--gold); border-color: var(--gold); }
 .cd--main .cd__num { color: var(--ink); }
-.cd--main .cd__label { color: rgba(42, 13, 24, 0.7); }
+.cd--main .cd__label { color: rgba(10, 22, 51, 0.7); }
 .countdown__done {
   margin-bottom: clamp(16px, 3vh, 28px);
   padding: 24px 28px;
   border-radius: 28px;
-  background: rgba(30, 7, 15, 0.5);
+  background: rgba(7, 16, 40, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.12);
   font-family: var(--display);
   font-size: clamp(1.8rem, 3vw, 2.6rem);
@@ -437,7 +437,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   gap: clamp(16px, 2vw, 28px);
   margin-top: clamp(50px, 7vw, 90px);
 }
-.intro__ph { border-radius: var(--radius); overflow: hidden; background: #ecd9dc; }
+.intro__ph { border-radius: var(--radius); overflow: hidden; background: #e3e7f0; }
 .intro__ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .intro__ph:hover img { transform: scale(1.04); }
 .intro__ph--a { grid-row: 1 / 3; aspect-ratio: 4 / 4.2; }
@@ -470,7 +470,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .story { padding: clamp(80px, 9vw, 120px) 0 clamp(70px, 8vw, 110px); }
 .story__bg { position: absolute; inset: 0; z-index: -1; }
 .story__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; opacity: 0.14; filter: grayscale(0.4); }
-.story__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43, 11, 23, 0.3), var(--dark) 85%); }
+.story__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 26, 61, 0.3), var(--dark) 85%); }
 .story__side { display: grid; gap: 22px; justify-items: start; max-width: 440px; justify-self: end; }
 .story__ref { display: block; margin-top: 8px; color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 
@@ -555,18 +555,18 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 
 .card--photo { background: var(--dark-2); color: rgba(255, 255, 255, 0.82); border: 1px solid var(--line-light); }
 .card__bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform 1.2s var(--ease); }
-.card--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(43, 11, 23, 0.1) 10%, rgba(43, 11, 23, 0.75) 45%, rgba(43, 11, 23, 0.97) 75%); }
+.card--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11, 26, 61, 0.1) 10%, rgba(11, 26, 61, 0.75) 45%, rgba(11, 26, 61, 0.97) 75%); }
 .card--photo:hover .card__bg { transform: scale(1.05); }
-.card--photo .card__tag { background: rgba(43, 11, 23, 0.5); border-color: var(--line-light); color: #fff; backdrop-filter: blur(8px); }
+.card--photo .card__tag { background: rgba(11, 26, 61, 0.5); border-color: var(--line-light); color: #fff; backdrop-filter: blur(8px); }
 .card--photo .card__bottom { margin-top: auto; }
 .card--photo .card__title { color: #fff; }
 .card--photo .card__num { margin-top: 0; border-color: var(--line-light); color: var(--gold); }
 
 .card--gold { background: var(--gold); color: var(--ink); }
-.card--gold .card__tag { border-color: rgba(42, 13, 24, 0.2); }
+.card--gold .card__tag { border-color: rgba(10, 22, 51, 0.2); }
 .card__quote { font-family: var(--display); font-weight: 500; font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1.2; color: var(--ink); margin-top: auto; }
 .card__sign { margin-top: 22px; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
-.card--gold .card__num { border-color: rgba(42, 13, 24, 0.2); color: var(--ink); margin-top: 26px; }
+.card--gold .card__num { border-color: rgba(10, 22, 51, 0.2); color: var(--ink); margin-top: 26px; }
 
 .drag {
   position: fixed;
@@ -727,10 +727,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   border-radius: 22px;
   color: #fff;
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(234, 164, 176, 0.5), transparent 55%),
-    radial-gradient(90% 90% at 0% 100%, rgba(196, 72, 108, 0.5), transparent 60%),
+    radial-gradient(120% 90% at 100% 0%, rgba(212, 175, 90, 0.5), transparent 55%),
+    radial-gradient(90% 90% at 0% 100%, rgba(60, 100, 200, 0.5), transparent 60%),
     var(--dark);
-  box-shadow: 0 40px 60px -30px rgba(43, 11, 23, 0.6);
+  box-shadow: 0 40px 60px -30px rgba(11, 26, 61, 0.6);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -750,7 +750,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.03), 0 0 0 60px rgba(255, 255, 255, 0.02);
 }
 .bank__top { display: flex; justify-content: space-between; align-items: center; }
-.bank__chip { width: 46px; height: 34px; border-radius: 7px; background: linear-gradient(135deg, #f9dcd2, #c98275); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.bank__chip { width: 46px; height: 34px; border-radius: 7px; background: linear-gradient(135deg, #f3dc9d, #b9923f); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
 .bank__logo { font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--gold); }
 .bank__label { margin-top: auto; font-size: 11px; letter-spacing: 0.2em; font-weight: 700; color: rgba(255, 255, 255, 0.55); }
 .bank__iban { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 2.2vw, 1.75rem); letter-spacing: 0.04em; color: #fff; white-space: nowrap; }
@@ -813,7 +813,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   margin: clamp(50px, 6vw, 80px) var(--edge) var(--edge);
   border-radius: var(--radius);
   background: var(--gold);
-  color: rgba(42, 13, 24, 0.78);
+  color: rgba(10, 22, 51, 0.78);
   padding: clamp(44px, 6vw, 80px) clamp(24px, 5vw, 70px) 26px;
 }
 .footer__inner {
@@ -835,7 +835,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   max-width: 1280px;
   margin: clamp(40px, 5vw, 60px) auto 0;
   padding-top: 22px;
-  border-top: 1px solid rgba(42, 13, 24, 0.18);
+  border-top: 1px solid rgba(10, 22, 51, 0.18);
   font-size: 14px;
   font-weight: 500;
 }
@@ -914,7 +914,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   z-index: 100;
   display: grid;
   place-items: center;
-  background: rgba(26, 6, 13, 0.94);
+  background: rgba(5, 12, 30, 0.94);
   padding: 70px 80px;
   animation: menuIn 0.35s var(--ease);
 }
@@ -988,8 +988,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
     mask-image: linear-gradient(180deg, #000 30%, transparent 78%);
   }
   .hero__photo img { object-position: 50% 25%; }
-  .hero__photo::after { background: linear-gradient(180deg, rgba(43, 11, 23, 0.35), rgba(43, 11, 23, 0.05) 25%, rgba(43, 11, 23, 0.7) 44%, rgba(43, 11, 23, 0.92) 64%); }
-  .hero__title, .hero__lead { text-shadow: 0 2px 24px rgba(26, 6, 13, 0.45); }
+  .hero__photo::after { background: linear-gradient(180deg, rgba(11, 26, 61, 0.35), rgba(11, 26, 61, 0.05) 25%, rgba(11, 26, 61, 0.7) 44%, rgba(11, 26, 61, 0.92) 64%); }
+  .hero__title, .hero__lead { text-shadow: 0 2px 24px rgba(5, 12, 30, 0.45); }
   .hero__inner { padding-top: 34vh; padding-bottom: 28px; }
   .countdown__intro { padding-right: 14px; font-size: 15px; }
 

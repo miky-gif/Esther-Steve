@@ -2,7 +2,7 @@
 
 Site de mariage statique (HTML, CSS, JavaScript), sans dépendance ni étape de build.
 
-Style moderne « agence » : blocs arrondis bordeaux, rose poudré et ivoire rosé, typographies Clash Display + Satoshi, cartes d’histoire à faire glisser, programme en tableau, galerie mosaïque, carte bancaire pour l’IBAN.
+Style moderne « agence » : aux couleurs des mariés (bleu, or et blanc), blocs arrondis, typographies Clash Display + Satoshi, cartes d’histoire à faire glisser, programme en tableau, galerie mosaïque, carte bancaire pour l’IBAN.
 
 ## Structure
 
