@@ -15,9 +15,10 @@
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <!-- Polices : titres (Gambetta), texte (Satoshi), bande défilante (Clash Display). Un lien par police : l'API les mélange sinon. -->
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600&display=swap" />
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" />
+  <!-- Polices de la maquette : titres (Cormorant Garamond), textes (Lora), étiquettes et boutons (Nunito Sans), signature (Great Vibes). Bande défilante : Clash Display. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito+Sans:wght@400;600;700;800&family=Great+Vibes&display=swap" />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" />
   <link rel="preload" as="image" href="assets/img/eglise-bouquet.jpg" />
   <link rel="stylesheet" href="css/style.css" />
@@ -165,7 +166,7 @@
           <p class="card__tag">Chapitre II</p>
           <div class="card__bottom">
             <h3 class="card__title">La rencontre</h3>
-            <p class="card__text">Puis, au moment choisi par Lui, Dieu a permis que nos chemins se rencontrent réellement. Dès notre première rencontre, une belle complicité s'est installée entre nous. Le lien était là, naturel et évident. Steve, lui, a très vite su que j'étais la femme avec qui il voulait construire son avenir.</p>
+            <p class="card__text">Puis Dieu, au moment qu'il avait choisi, a permis que nos chemins se rencontrent réellement. Dès notre première rencontre, une belle complicité s'est installée entre nous. Le lien était là, naturel et évident. Steve, lui, a très vite su que j'étais la femme avec qui il voulait construire son avenir.</p>
           </div>
           <span class="card__num">02</span>
         </article>
@@ -173,7 +174,7 @@
           <p class="card__tag">Chapitre III</p>
           <h3 class="card__title">Notre «&nbsp;oui&nbsp;»</h3>
           <div class="card__img card__img--tall"><img src="assets/img/esther-steve-monogramme.jpg" alt="Esther et Steve, souriants, avec leur monogramme" loading="lazy" style="--pos:50% 26%" /></div>
-          <p class="card__text">Ce qui n'était au départ que de simples regards est devenu une magnifique histoire d'amour. Aujourd'hui, nous avons choisi de nous dire «&nbsp;oui&nbsp;» et de confier notre avenir à Dieu, convaincus que les plus belles histoires sont celles qu'Il écrit pour nous.</p>
+          <p class="card__text">Ce qui n'était au départ que de simples regards est devenu une magnifique histoire d'amour. Aujourd'hui, nous avons choisi de nous dire «&nbsp;oui&nbsp;» et de confier notre avenir à Dieu, convaincus que les plus belles histoires sont celles qu'il écrit pour nous.</p>
           <span class="card__num">03</span>
         </article>
         <article class="card card--accent">
@@ -257,6 +258,7 @@
           <button class="shot shot--4 reveal" type="button" aria-label="Agrandir la photo 4"><img src="assets/img/eglise-etreinte.jpg" alt="Esther et Steve s'enlacent devant l'autel" loading="lazy" style="--pos:50% 22%" /><span class="shot__ic"><svg><use href="#i-arrow" /></svg></span></button>
           <button class="shot shot--5 reveal" type="button" aria-label="Agrandir la photo 5"><img src="assets/img/football.jpg" alt="Steve en maillot de football et Esther, tout sourire" loading="lazy" style="--pos:50% 20%" /><span class="shot__ic"><svg><use href="#i-arrow" /></svg></span></button>
         </div>
+        <div class="gallery__dots" aria-label="Choisir une photo"></div>
       </div>
     </section>
 
@@ -365,7 +367,6 @@
               </div>
 
               <button class="btn btn--primary" type="submit"><span class="submit__label">Envoyer ma réponse</span> <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
-              <p class="rsvp__hint" id="rsvpWaHint" hidden>WhatsApp s'ouvrira avec votre réponse déjà écrite&nbsp;: il vous suffira d'appuyer sur «&nbsp;Envoyer&nbsp;».</p>
               <p class="form__status" id="rsvpStatus" role="status" aria-live="polite"></p>
             </form>
 

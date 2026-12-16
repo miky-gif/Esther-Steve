@@ -73,7 +73,7 @@ const CONFIG = {
       const from = audio.volume;
       const t0 = performance.now();
       const step = (now) => {
-        const t = Math.min((now - t0) / ms, 1);
+        const t = Math.min(Math.max((now - t0) / ms, 0), 1); // l'horodatage de l'image peut précéder t0
         audio.volume = from + (to - from) * t;
         t < 1 ? requestAnimationFrame(step) : done();
       };
@@ -439,6 +439,58 @@ const CONFIG = {
   });
 
   /* =======================================================
+     GALERIE SUR MOBILE : une ligne de photos qui défile seule
+     (pause quand l'invité touche les photos, quand la galerie
+     n'est pas à l'écran ou quand la visionneuse est ouverte)
+     ======================================================= */
+  const bento = $(".bento");
+  const dotsBox = $(".gallery__dots");
+  const phone = matchMedia("(max-width: 860px)");
+  const SLIDE_MS = 3500;
+  let holdUntil = 0;
+  let galleryOnScreen = false;
+
+  const dots = items.map((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Photo " + (i + 1));
+    b.addEventListener("click", () => { hold(); goTo(i); });
+    dotsBox.appendChild(b);
+    return b;
+  });
+  const hold = (ms = 7000) => (holdUntil = Date.now() + ms);
+  const offset = (i) => items[i].offsetLeft - items[0].offsetLeft;
+  const current = () => {
+    const x = bento.scrollLeft;
+    const max = bento.scrollWidth - bento.clientWidth;
+    if (max > 4 && x >= max - 4) return items.length - 1;
+    let best = 0;
+    items.forEach((_, i) => { if (Math.abs(offset(i) - x) < Math.abs(offset(best) - x)) best = i; });
+    return best;
+  };
+  const goTo = (i) => bento.scrollTo({ left: offset(i), behavior: calm ? "auto" : "smooth" });
+  const paintDots = () => {
+    const c = current();
+    dots.forEach((d, i) => {
+      d.classList.toggle("is-active", i === c);
+      d.setAttribute("aria-current", i === c ? "true" : "false");
+    });
+  };
+  bento.addEventListener("scroll", () => requestAnimationFrame(paintDots), { passive: true });
+  ["pointerdown", "touchstart", "wheel"].forEach((ev) => bento.addEventListener(ev, () => hold(), { passive: true }));
+  bento.addEventListener("focusin", () => hold(15000));
+  new IntersectionObserver(([e]) => (galleryOnScreen = e.isIntersecting), { threshold: 0.4 }).observe(bento);
+  paintDots();
+
+  if (!calm) {
+    setInterval(() => {
+      if (!phone.matches || !galleryOnScreen || !lb.hidden || document.hidden || Date.now() < holdUntil) return;
+      const c = current();
+      goTo(c >= items.length - 1 ? 0 : c + 1);
+    }, SLIDE_MS);
+  }
+
+  /* =======================================================
      CONFIRMATION DE PRÉSENCE (RSVP)
      ======================================================= */
   const r = CONFIG.rsvp;
@@ -453,12 +505,7 @@ const CONFIG = {
   const waBtn = $("#rsvpWa");
   let lastWaLink = "";
 
-  // envoi par WhatsApp pré-rempli (aucun envoi automatique configuré) : on le dit à l'invité
-  const bot0 = r.callmebot || {};
-  const waOnly = !!r.whatsapp && !r.googleSheet && !r.formspree && !(bot0.phone && bot0.apikey);
-  const submitText = waOnly ? "Envoyer via WhatsApp" : "Envoyer ma réponse";
-  submitLabel.textContent = submitText;
-  $("#rsvpWaHint").hidden = !waOnly;
+  const submitText = "Envoyer ma réponse";
 
   const say = (msg, kind) => {
     statusEl.textContent = msg;

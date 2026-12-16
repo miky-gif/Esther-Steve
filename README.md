@@ -2,7 +2,7 @@
 
 Site de mariage statique (HTML, CSS, JavaScript), sans dépendance ni étape de build.
 
-Style moderne « agence » : aux couleurs des mariés (bleu nuit, bleu roi et blanc, sans doré), blocs arrondis, titres en Gambetta, texte en Satoshi, bande défilante en Clash Display, cartes d’histoire à faire glisser, programme en tableau, galerie mosaïque, carte bancaire pour l’IBAN, formulaire de confirmation de présence.
+Style moderne « agence » : aux couleurs des mariés (bleu nuit, bleu roi et blanc, sans doré), blocs arrondis, polices choisies par les mariés d'après leur maquette (titres en Cormorant Garamond, textes en Lora, étiquettes et boutons en Nunito Sans, signature du pied de page en Great Vibes), bande défilante en Clash Display, cartes d’histoire à faire glisser, programme en tableau, galerie mosaïque, carte bancaire pour l’IBAN, formulaire de confirmation de présence.
 
 ## Structure
 
