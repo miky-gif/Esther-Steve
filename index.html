@@ -231,6 +231,11 @@
             <span class="row__go" aria-label="Itinéraire"><svg><use href="#i-arrow" /></svg></span>
           </a>
         </div>
+
+        <div class="notice reveal">
+          <span class="notice__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg></span>
+          <p>Votre présence, ainsi que votre <em>ponctualité</em>, est très précieuse pour nous.</p>
+        </div>
       </div>
     </section>
 
@@ -351,10 +356,16 @@
 
               <div class="field">
                 <label for="rsvpMessage">Un mot pour les mariés <small>(facultatif)</small></label>
-                <textarea id="rsvpMessage" name="message" rows="4" maxlength="1500" placeholder="Vos vœux, une allergie alimentaire…"></textarea>
+                <textarea id="rsvpMessage" name="message" rows="4" maxlength="600" placeholder="Vos vœux, une allergie alimentaire…"></textarea>
+              </div>
+
+              <div class="field field--trap" aria-hidden="true">
+                <label for="rsvpSite">Ne pas remplir</label>
+                <input id="rsvpSite" name="site" type="text" tabindex="-1" autocomplete="off" />
               </div>
 
               <button class="btn btn--primary" type="submit"><span class="submit__label">Envoyer ma réponse</span> <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
+              <p class="rsvp__hint" id="rsvpWaHint" hidden>WhatsApp s'ouvrira avec votre réponse déjà écrite&nbsp;: il vous suffira d'appuyer sur «&nbsp;Envoyer&nbsp;».</p>
               <p class="form__status" id="rsvpStatus" role="status" aria-live="polite"></p>
             </form>
 
@@ -364,6 +375,7 @@
               <p id="rsvpDoneText"></p>
               <p class="rsvp__note" id="rsvpNote" hidden></p>
               <div class="buttons">
+                <a class="btn btn--primary" id="rsvpWa" href="#" target="_blank" rel="noopener" hidden>Ouvrir WhatsApp <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
                 <button class="btn btn--primary" type="button" id="rsvpCal" data-add-calendar>Ajouter à l'agenda <span class="btn__ic"><svg><use href="#i-arrow" /></svg></span></button>
                 <button class="btn btn--line" type="button" id="rsvpEdit">Modifier ma réponse</button>
               </div>

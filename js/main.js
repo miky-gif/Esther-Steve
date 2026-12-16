@@ -17,13 +17,23 @@ const CONFIG = {
   },
 
   // Confirmation de présence : où arrivent les réponses des invités.
-  // Remplir UN des champs ci-dessous (ordre de priorité) :
   rsvp: {
-    googleSheet: "", // RECOMMANDÉ : URL de l'Apps Script (outils/rsvp-google-sheet.gs, voir README)
-                     // → toutes les réponses dans un tableau Google Sheets + un e-mail à chaque réponse
+    // 1) RECOMMANDÉ : URL de l'Apps Script Google (outils/rsvp-google-sheet.gs, voir README).
+    //    Chaque réponse → tableau Google Sheets + WhatsApp aux mariés (WhatsApp Cloud API de Meta)
+    //    + e-mail. Le jeton WhatsApp reste caché chez Google, jamais dans le site.
+    googleSheet: "", // ex. "https://script.google.com/macros/s/…/exec"
+
+    // 2) Autres envois automatiques possibles (facultatifs, cumulables) :
+    callmebot: {
+      phone: "",  // CallMeBot (gratuit mais peu fiable) : numéro des mariés, ex. "+32 470 12 34 56"
+      apikey: "", // clé reçue du robot CallMeBot
+    },
     formspree: "",   // ex. "https://formspree.io/f/abcdwxyz" (réponses par e-mail, 50 par mois gratuites)
-    whatsapp: "",    // ex. "32470123456" (ouvre WhatsApp chez l'invité, qui doit envoyer le message)
+
+    // 3) Solutions de secours, utilisées seulement si rien ci-dessus n'est rempli :
+    whatsapp: "32465689544", // numéro des mariés (+32 465 68 95 44) : WhatsApp s'ouvre chez l'invité avec le message prêt, il appuie sur Envoyer
     email: "",       // ex. "esther.steve@exemple.be" (ouvre l'application mail de l'invité)
+
     deadline: "",    // ex. "Merci de répondre avant le 1er juin 2027"
   },
 };
@@ -440,6 +450,15 @@ const CONFIG = {
   const submitBtn = $("button[type=submit]", form);
   const submitLabel = $(".submit__label", form);
   const STORE = "mariage-esther-steve-rsvp";
+  const waBtn = $("#rsvpWa");
+  let lastWaLink = "";
+
+  // envoi par WhatsApp pré-rempli (aucun envoi automatique configuré) : on le dit à l'invité
+  const bot0 = r.callmebot || {};
+  const waOnly = !!r.whatsapp && !r.googleSheet && !r.formspree && !(bot0.phone && bot0.apikey);
+  const submitText = waOnly ? "Envoyer via WhatsApp" : "Envoyer ma réponse";
+  submitLabel.textContent = submitText;
+  $("#rsvpWaHint").hidden = !waOnly;
 
   const say = (msg, kind) => {
     statusEl.textContent = msg;
@@ -469,15 +488,23 @@ const CONFIG = {
   guestsIn.addEventListener("blur", clampGuests);
 
   // écran « merci »
-  const showDone = ({ prenom, coming, again = false, note = "" }) => {
-    $("#rsvpDoneTitle").textContent = again ? "Merci " + prenom + ", c'est noté !" : "Merci " + prenom + " !";
+  const showDone = ({ prenom, coming, again = false, note = "", waLink = "" }) => {
+    const merci = prenom ? "Merci " + prenom : "Merci";
+    $("#rsvpDoneTitle").textContent = again ? merci + ", c'est noté !" : merci + " !";
     $("#rsvpDoneText").textContent = again
-      ? "Nous avons bien reçu votre réponse. Une erreur ou un changement ? Vous pouvez la modifier."
-      : coming
-        ? "Votre présence est bien notée. Nous avons hâte de vous retrouver le samedi 14 août 2027 !"
-        : "Merci de nous avoir prévenus. Vous serez dans nos cœurs ce jour-là.";
+      ? "Vous avez déjà répondu depuis cet appareil. Une erreur ou un changement ? Vous pouvez modifier votre réponse."
+      : waLink
+        ? "Il ne reste qu'une chose : appuyer sur « Envoyer » dans WhatsApp, pour que votre réponse nous parvienne."
+        : coming
+          ? "Votre présence est bien notée. Nous avons hâte de vous retrouver le samedi 14 août 2027 !"
+          : "Merci de nous avoir prévenus. Vous serez dans nos cœurs ce jour-là.";
     $("#rsvpNote").textContent = note;
     $("#rsvpNote").hidden = !note;
+    // bouton de secours si WhatsApp ne s'est pas ouvert tout seul
+    waBtn.hidden = !waLink;
+    if (waLink) waBtn.href = waLink;
+    $("#rsvpCal").classList.toggle("btn--primary", !waLink);
+    $("#rsvpCal").classList.toggle("btn--line", !!waLink);
     $("#rsvpCal").hidden = !coming;
     form.hidden = true;
     done.hidden = false;
@@ -495,35 +522,59 @@ const CONFIG = {
     if (saved && saved.prenom) showDone({ ...saved, again: true });
   } catch {}
 
+  // texte du message WhatsApp (*gras* = mise en forme WhatsApp)
+  const whatsappText = (data, max = 3000) => {
+    const oui = data.presence === "Oui";
+    const message = data.message.length > max ? data.message.slice(0, max) + "…" : data.message;
+    return [
+      "💌 *Confirmation – Mariage Esther & Steve*\n",
+      "👤 *" + data.nom + "*",
+      oui ? "✅ Sera présent(e) : *" + data.personnes + " personne" + (data.personnes > 1 ? "s" : "") + "*" : "❌ Ne pourra pas venir",
+      data.moments ? "🕒 " + data.moments : "",
+      data.contact ? "📞 " + data.contact : "",
+      message ? "\n💬 « " + message + " »" : "",
+    ].filter(Boolean).join("\n");
+  };
+
   // envoi selon la configuration choisie
   const send = async (data) => {
-    const text = [
-      "Réponse au mariage d'Esther & Steve (14/08/2027)",
-      "Nom : " + data.nom,
-      "Présence : " + data.presence,
-      data.presence === "Oui" ? "Nombre de personnes : " + data.personnes : "",
-      data.moments ? "Moments : " + data.moments : "",
-      data.contact ? "Contact : " + data.contact : "",
-      data.message ? "Message : " + data.message : "",
-    ].filter(Boolean).join("\n");
-
+    lastWaLink = "";
+    const auto = [];
+    const bot = r.callmebot || {};
+    if (bot.phone && bot.apikey) {
+      // CallMeBot n'autorise pas la lecture de sa réponse depuis un navigateur :
+      // la requête part bien, seule une coupure réseau fait échouer l'envoi.
+      const url =
+        "https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(bot.phone.replace(/[^\d+]/g, "")) +
+        "&text=" + encodeURIComponent(whatsappText(data, 600)) +
+        "&apikey=" + encodeURIComponent(bot.apikey.trim());
+      auto.push(fetch(url, { mode: "no-cors", cache: "no-store" }));
+    }
     if (r.googleSheet) {
-      // Google Apps Script ne renvoie pas de réponse lisible ici :
-      // seule une coupure réseau fait échouer l'envoi.
-      await fetch(r.googleSheet, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
-      return "sent";
+      // Google Apps Script ne renvoie pas de réponse lisible ici non plus
+      auto.push(fetch(r.googleSheet, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) }));
     }
     if (r.formspree) {
-      const res = await fetch(r.formspree, {
-        method: "POST",
-        headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, _subject: "Confirmation mariage : " + data.nom }),
-      });
-      if (!res.ok) throw new Error(res.status);
+      auto.push(
+        fetch(r.formspree, {
+          method: "POST",
+          headers: { Accept: "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify({ ...data, _subject: "Confirmation mariage : " + data.nom }),
+        }).then((res) => { if (!res.ok) throw new Error(res.status); })
+      );
+    }
+    if (auto.length) {
+      // réussi si au moins une destination a reçu la réponse
+      const results = await Promise.allSettled(auto);
+      if (!results.some((x) => x.status === "fulfilled")) throw new Error("envoi impossible");
       return "sent";
     }
+
+    const text = whatsappText(data);
     if (r.whatsapp) {
-      window.open("https://wa.me/" + r.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      // ouvert tout de suite (pendant le clic) pour ne pas être bloqué comme une fenêtre surgissante
+      lastWaLink = "https://wa.me/" + r.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(text);
+      window.open(lastWaLink, "_blank", "noopener");
       return "app";
     }
     if (r.email) {
@@ -537,6 +588,8 @@ const CONFIG = {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const fd = new FormData(form);
+    // champ invisible rempli = robot : on fait semblant d'envoyer
+    if (fd.get("site")) return showDone({ prenom: "", coming: false });
     const nom = (fd.get("nom") || "").trim();
     if (!nom) {
       say("Merci d'indiquer votre prénom et votre nom.", "error");
@@ -579,8 +632,10 @@ const CONFIG = {
       showDone({
         prenom,
         coming,
+        waLink: how === "app" ? lastWaLink : "",
         note:
           how === "test" ? "Mode test : la réponse n'a été envoyée nulle part. Reliez le formulaire dans js/main.js (voir le README)."
+          : how === "app" && lastWaLink ? "WhatsApp ne s'est pas ouvert ? Touchez le bouton ci-dessous."
           : how === "app" ? "Dernière étape : envoyez le message qui vient de s'ouvrir."
           : "",
       });
@@ -593,7 +648,7 @@ const CONFIG = {
     } finally {
       form.classList.remove("is-sending");
       submitBtn.disabled = false;
-      submitLabel.textContent = "Envoyer ma réponse";
+      submitLabel.textContent = submitText;
     }
   });
 }
