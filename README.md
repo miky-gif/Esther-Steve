@@ -70,7 +70,7 @@ Toutes les couleurs sont réglées en haut de `css/style.css`, dans le bloc `:ro
    - Si WhatsApp a un raté, rien n'est perdu : la réponse est toujours dans le tableau et dans l'e-mail.
    - Alternative plus simple mais peu fiable : CallMeBot (`CONFIG.rsvp.callmebot`).
    - Optionnel : `CONFIG.rsvp.deadline` (ex. « Merci de répondre avant le 1er juin 2027 »).
-3. **Aperçu WhatsApp/Facebook** : une fois le site en ligne, remplacer `og:image` dans `index.html` par l'URL complète de l'image (ex. `https://mon-site.be/assets/img/eglise-bouquet.jpg`).
+3. **Aperçu WhatsApp/Facebook** : une fois le site en ligne, remplacer `og:image` dans `index.html` par l'URL complète de l'image (ex. `https://mon-site.be/assets/img/studio-projecteur.jpg`).
 
 ## Tester en local
 
