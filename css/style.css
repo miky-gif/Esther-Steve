@@ -1245,7 +1245,7 @@ p:not([class]), .gift__text p, .card__text, .hero__lead, .hero__card-text, .gall
     mask-image: linear-gradient(180deg, #000 30%, transparent 78%);
   }
   .hero__photo img { object-position: 50% 25%; }
-  .hero__photo::after { background: linear-gradient(180deg, rgba(11, 26, 61, 0.35), rgba(11, 26, 61, 0.05) 25%, rgba(11, 26, 61, 0.7) 44%, rgba(11, 26, 61, 0.92) 64%); }
+  .hero__photo::after { background: linear-gradient(180deg, rgba(11, 26, 61, 0.7), rgba(11, 26, 61, 0.1) 22%, rgba(11, 26, 61, 0.7) 44%, rgba(11, 26, 61, 0.92) 64%); }
   .hero__title, .hero__lead { text-shadow: 0 2px 24px rgba(5, 12, 30, 0.45); }
   .hero__inner { padding-top: 34vh; padding-bottom: 28px; }
   .countdown__intro { padding-right: 14px; font-size: 15px; }
